@@ -153,19 +153,36 @@ function readText(value) {
 
 // Cleans the raw voice audio: trims the very end, fades in/out, adds a little silence
 function polishPcm(pcm, rate) {
-  const trim = Number(process.env.TRIM_END_MS ?? 60);
+  // 240ms cleanly removes Gemini's trailing mic thump/boom artifact
+  const trim = Number(process.env.TRIM_END_MS ?? 240);
   let n = Math.floor(pcm.length / 2) - Math.floor(rate * trim / 1000);   // 16-bit samples
   if (n < rate * 0.2) n = Math.floor(pcm.length / 2);                    // never trim tiny clips
+
   const out = Buffer.alloc(n * 2);
-  const fadeIn = Math.floor(rate * 0.01);
-  const fadeOut = Math.floor(rate * 0.08);
+  const fadeIn = Math.floor(rate * 0.015);  // 15ms gentle fade in
+  const fadeOut = Math.floor(rate * 0.12);  // 120ms smooth fade out to zero
+
   for (let i = 0; i < n; i++) {
     let v = pcm.readInt16LE(i * 2);
-    if (i < fadeIn) v *= i / fadeIn;
-    if (n - 1 - i < fadeOut) v *= (n - 1 - i) / fadeOut;
-    out.writeInt16LE(Math.round(v), i * 2);
+
+    // Fade in at the start
+    if (i < fadeIn) {
+      v *= (i / fadeIn);
+    }
+
+    // Smooth fade out at the end so it never cuts off abruptly
+    if (n - 1 - i < fadeOut) {
+      const factor = (n - 1 - i) / fadeOut;
+      v *= factor * factor; // curved fade for extra smoothness
+    }
+
+    // Clamp to 16-bit PCM bounds to prevent audio pops
+    v = Math.max(-32768, Math.min(32767, Math.round(v)));
+    out.writeInt16LE(v, i * 2);
   }
-  return Buffer.concat([out, Buffer.alloc(Math.floor(rate * 0.15) * 2)]);  // 150 ms of silence
+
+  // Add 120ms of clean silence at the end
+  return Buffer.concat([out, Buffer.alloc(Math.floor(rate * 0.12) * 2)]);
 }
 
 // Gemini returns raw audio (PCM). Browsers need a WAV "wrapper" around it.
