@@ -302,6 +302,10 @@ CRITICAL RULES:
   }
 });
 
-app.listen(PORT, () => {
-  console.log(`\n🐪 Yalla Masri is running!  →  http://localhost:${PORT}\n`);
-});
+if (process.env.NODE_ENV !== 'production' && !process.env.VERCEL) {
+  app.listen(PORT, () => {
+    console.log(`\n🐪 Yalla Masri is running!  →  http://localhost:${PORT}\n`);
+  });
+}
+
+module.exports = app;
