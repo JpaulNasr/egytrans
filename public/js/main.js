@@ -171,3 +171,45 @@ async function translateText({ withDust = true } = {}) {
 }
 
 syncUI();
+
+/* ---------- Sticky Header / Shrink on Scroll ---------- */
+let scrollTicking = false;
+function handleScroll() {
+  if (!scrollTicking) {
+    requestAnimationFrame(() => {
+      document.body.classList.toggle('scrolled', window.scrollY > 40);
+      scrollTicking = false;
+    });
+    scrollTicking = true;
+  }
+}
+window.addEventListener('scroll', handleScroll, { passive: true });
+handleScroll();
+
+
+/* ---------- Creator Modal (JeanPaul Nasr) ---------- */
+const creatorBtn = $('creatorBtn');
+const creatorModal = $('creatorModal');
+const creatorClose = $('creatorClose');
+
+if (creatorBtn && creatorModal && creatorClose) {
+  function openCreator() {
+    creatorModal.hidden = false;
+    creatorBtn.setAttribute('aria-expanded', 'true');
+    creatorClose.focus();
+  }
+  function closeCreator() {
+    creatorModal.hidden = true;
+    creatorBtn.setAttribute('aria-expanded', 'false');
+    creatorBtn.focus();
+  }
+
+  creatorBtn.addEventListener('click', openCreator);
+  creatorClose.addEventListener('click', closeCreator);
+  creatorModal.addEventListener('click', e => {
+    if (e.target === creatorModal) closeCreator();
+  });
+  document.addEventListener('keydown', e => {
+    if (e.key === 'Escape' && !creatorModal.hidden) closeCreator();
+  });
+}

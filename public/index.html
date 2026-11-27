@@ -3,12 +3,14 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-        <meta name="theme-color" content="#7FD1F5">
+    <meta name="theme-color" content="#7FD1F5">
     <script>try{if(localStorage.getItem('ym-theme')==='night')document.documentElement.classList.add('night','boot')}catch(e){}</script>
     <title>Yalla Masri! Egyptian Translator</title>
-    <link rel="icon" href="data:image/svg+xml,<svg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 100 100%27><text y=%27.9em%27 font-size=%2790%27>🐪</text></svg>">
-    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@700;900&family=Poppins:wght@500;700;900&family=Lilita+One&family=Lalezar&display=swap" rel="stylesheet">
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%231E293B'/%3E%3Cpolygon points='6,56 30,18 34,56' fill='%23FFD13B' stroke='%230F172A' stroke-width='2' stroke-linejoin='round'/%3E%3Cpolygon points='34,56 30,18 58,56' fill='%23D97706' stroke='%230F172A' stroke-width='2' stroke-linejoin='round'/%3E%3Cline x1='4' y1='56' x2='60' y2='56' stroke='%23F59E0B' stroke-width='3' stroke-linecap='round'/%3E%3Cpolygon points='32,30 28,36 38,30' fill='%23FF5A5F' stroke='%23FFFFFF' stroke-width='2' stroke-linejoin='round'/%3E%3Crect x='24' y='4' width='38' height='26' rx='8' fill='%23FF5A5F' stroke='%23FFFFFF' stroke-width='2'/%3E%3Ctext x='28' y='22' font-family='Arial, sans-serif' font-weight='900' font-size='13' fill='%23FFFFFF'%3EA%3C/text%3E%3Ctext x='38' y='21' font-family='Arial, sans-serif' font-weight='900' font-size='10' fill='%23FDE047'%3E%E2%87%84%3C/text%3E%3Ctext x='48' y='23' font-family='Arial, sans-serif' font-weight='900' font-size='14' fill='%23FDE047'%3E%D8%B9%3C/text%3E%3C/svg%3E">
     <link rel="stylesheet" href="css/style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Baloo+Bhaijaan+2:wght@700;800&family=Fredoka:wght@600;700;800&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
 </head>
 <body>
 
@@ -105,33 +107,39 @@
     <!-- ============ Translator ============ -->
     <main class="translator-box">
 
-        <div class="controls">
-            <div class="control-group">
-                <span class="control-label">🎭 Vibe</span>
-                <div class="seg" data-group="tone">
-                    <button class="seg-btn" data-value="polite">🎩 Polite</button>
-                    <button class="seg-btn active" data-value="street">😎 Street</button>
-                </div>
-            </div>
+<div class="controls">
+  <!-- Vibe Section -->
+  <div class="control-box vibe-box">
+    <span class="control-tag">🎭 Vibe</span>
+    <div class="seg" data-group="tone">
+      <button class="seg-btn" data-value="polite">🎩 Polite</button>
+      <button class="seg-btn active" data-value="street">😎 Street</button>
+    </div>
+  </div>
 
-            <div class="control-group">
-                <span class="control-label">🗣️ Who's talking? (You)</span>
-                <div class="seg" data-group="speaker">
-                    <button class="seg-btn active" data-value="m">👨 Man</button>
-                    <button class="seg-btn" data-value="f">👩 Woman</button>
-                </div>
-            </div>
+  <div class="control-divider"></div>
 
-            <button class="swap-btn" id="swapBtn" title="Swap roles">⇄</button>
+  <!-- Conversation Pairing Section -->
+  <div class="control-box role-box">
+    <div class="role-unit">
+      <span class="control-tag">🗣️ You (Speaker)</span>
+      <div class="seg" data-group="speaker">
+        <button class="seg-btn active" data-value="m">👨 Man</button>
+        <button class="seg-btn" data-value="f">👩 Woman</button>
+      </div>
+    </div>
 
-            <div class="control-group">
-                <span class="control-label">👂 Talking to…</span>
-                <div class="seg" data-group="listener">
-                    <button class="seg-btn active" data-value="m">👨 Man</button>
-                    <button class="seg-btn" data-value="f">👩 Woman</button>
-                </div>
-            </div>
-        </div>
+    <button class="swap-btn" id="swapBtn" type="button" title="Swap roles" aria-label="Swap speaker and listener">⇄</button>
+
+    <div class="role-unit">
+      <span class="control-tag">👂 To (Listener)</span>
+      <div class="seg" data-group="listener">
+        <button class="seg-btn active" data-value="m">👨 Man</button>
+        <button class="seg-btn" data-value="f">👩 Woman</button>
+      </div>
+    </div>
+  </div>
+</div>
 
         <!-- English side -->
         <div class="zone">
@@ -198,6 +206,36 @@
             </button>
         </div>
     </main>
+
+    
+<!-- ============ Creator Credit & Contact ============ -->
+<footer class="creator-wrap">
+  <button class="creator-pill" id="creatorBtn" type="button" aria-haspopup="dialog" aria-expanded="false" title="About the creator">
+    <span class="pill-spark">✨</span>
+    <span class="pill-text">Crafted with <span class="heart">❤️</span> & 🧆 by <strong>JeanPaul Nasr</strong></span>
+  </button>
+</footer>
+
+<!-- Creator Card Modal -->
+<div class="creator-modal" id="creatorModal" role="dialog" aria-modal="true" aria-label="About JeanPaul Nasr" hidden>
+  <div class="creator-card">
+    <button class="creator-close" id="creatorClose" type="button" aria-label="Close">✕</button>
+    <div class="creator-avatar">👨‍🎨</div>
+    <h2 class="creator-name">JeanPaul Nasr</h2>
+    <p class="creator-tagline">Designer & Creative Builder</p>
+    <p class="creator-bio">
+      Built <strong>Yalla Masri!</strong> to bring the genuine humor, warmth, and street flavor of Cairo Arabic to the world.
+    </p>
+    <div class="creator-actions">
+      <!-- Replace with your real email, portfolio, or LinkedIn URL -->
+      <a href="https://jpaulndesigns.vercel.app/" class="creator-btn email-btn" target="_blank" rel="noopener">
+        <span>✉️ Get in Touch / Say Salam</span>
+      </a>
+    </div>
+    <div class="creator-stamp">🇪🇬 100% Street Masri Approved</div>
+  </div>
+</div>
+
 
     <div class="sand-veil" id="sandVeil"></div>
     <!-- Emoji playground -->

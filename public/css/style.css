@@ -1,3 +1,5 @@
+@import url('https://fonts.googleapis.com/css2?family=Cairo:wght@600;700;800;900&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap');
+
 :root {
     --primary: #FF5964;
     --primary-dark: #D63440;
@@ -195,57 +197,144 @@ p.subtitle {
     gap: 22px;
 }
 
+/* ============ REDESIGNED CONTROLS BAR ============ */
 .controls {
-    grid-column: 1 / -1;
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: center;
-    align-items: flex-end;
-    gap: 14px 22px;
-    background: #FFF3D1;
-    border: 3px dashed var(--text);
-    border-radius: 20px;
-    padding: 14px 16px 18px;
+  grid-column: 1 / -1;
+  display: flex;
+  align-items: center;
+  justify-content: center;   /* Perfectly centered, removes the awkward gap */
+  gap: 20px;
+  background: #FFF8E7;
+  border: 3px solid var(--text);
+  border-radius: 24px;
+  padding: 12px 18px;
+  box-shadow: inset 0 2px 0 rgba(255,255,255,0.8), 0 4px 0 rgba(0,0,0,0.04);
 }
-.control-group { display: flex; flex-direction: column; align-items: center; gap: 8px; }
-.control-label { font-size: .8rem; font-weight: 700; }
-.seg { display: flex; gap: 8px; }
+
+.control-box {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.role-box {
+  display: flex;
+  align-items: center;
+  gap: 10px;                 /* Groups speaker, swap, and listener closely */
+}
+
+.role-unit {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 5px;
+}
+
+.vibe-box {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 5px;
+}
+
+.control-tag {
+  font-size: 0.72rem;
+  font-weight: 800;
+  color: var(--text);
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  opacity: 0.85;
+}
+
+.control-divider {
+  width: 2px;
+  height: 38px;
+  background: var(--text);
+  opacity: 0.18;
+  border-radius: 2px;
+  margin-top: 16px;          /* Aligns with the buttons */
+}
+
+.seg {
+  display: inline-flex;
+  background: #EAEFF5;
+  border: 2.5px solid var(--text);
+  border-radius: 16px;
+  padding: 3px;
+  gap: 3px;
+  box-shadow: inset 0 2px 3px rgba(0,0,0,0.06);
+}
 
 .seg-btn {
-    font-family: 'Poppins', sans-serif;
-    font-weight: 700;
-    font-size: .9rem;
-    padding: 8px 14px;
-    background: #fff;
-    color: var(--text);
-    border: 3px solid var(--text);
-    border-radius: 14px;
-    cursor: pointer;
-    box-shadow: 0 4px 0 var(--text);
-    transition: all .1s;
+  font-family: 'Poppins', sans-serif;
+  font-weight: 800;
+  font-size: 0.85rem;
+  padding: 6px 12px;
+  background: transparent;
+  color: var(--text);
+  border: none;
+  border-radius: 12px;
+  cursor: pointer;
+  transition: all 0.15s cubic-bezier(0.34, 1.25, 0.64, 1);
+  white-space: nowrap;
 }
-.seg-btn:hover { transform: translateY(-1px); }
+
+.seg-btn:hover {
+  background: rgba(255,255,255,0.5);
+}
+
 .seg-btn.active {
-    background: var(--secondary);
-    color: #fff;
-    transform: translateY(3px);
-    box-shadow: 0 1px 0 var(--text);
+  color: #fff;
+  border: 2px solid var(--text);
+  box-shadow: 0 2px 0 var(--text);
+  transform: translateY(-1px);
+}
+
+/* ================= CUSTOM ACTIVE COLORS ================= */
+/* 👨 Man active -> Cool Blue */
+.seg-btn[data-value="m"].active {
+  background: var(--secondary);
+}
+
+/* 👩 Woman active -> Vibrant Pop Pink */
+.seg-btn[data-value="f"].active {
+  background: #FF6392 !important;
+}
+
+/* 🎭 Vibe Street -> Coral Red */
+.vibe-box .seg-btn[data-value="street"].active {
+  background: var(--primary);
+}
+
+/* 🎭 Vibe Polite -> Elegant Purple/Navy */
+.vibe-box .seg-btn[data-value="polite"].active {
+  background: #5F27CD;
 }
 
 .swap-btn {
-    width: 42px; height: 42px;
-    border-radius: 50%;
-    border: 3px solid var(--text);
-    background: var(--accent);
-    font-size: 1.2rem;
-    font-weight: 900;
-    cursor: pointer;
-    box-shadow: 0 4px 0 var(--text);
-    transition: all .1s;
-    margin-bottom: 2px;
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  border: 2.5px solid var(--text);
+  background: var(--accent);
+  color: var(--text);
+  font-size: 1.15rem;
+  font-weight: 900;
+  cursor: pointer;
+  box-shadow: 0 3px 0 var(--text);
+  display: grid;
+  place-items: center;
+  transition: transform 0.2s cubic-bezier(0.34, 1.25, 0.64, 1);
+  margin-top: 18px;
+  flex-shrink: 0;
 }
-.swap-btn:hover { transform: rotate(180deg); }
-.swap-btn:active { transform: translateY(3px) rotate(180deg); box-shadow: 0 1px 0 var(--text); }
+.swap-btn:hover {
+  transform: scale(1.12) rotate(180deg);
+}
+.swap-btn:active {
+  transform: translateY(2px) rotate(180deg);
+  box-shadow: 0 1px 0 var(--text);
+}
 
 .zone { display: flex; flex-direction: column; }
 
@@ -570,23 +659,31 @@ html.night .sand-veil {
 
 /* ---------- The sun / moon button ---------- */
 .celestial {
-    position: fixed;
-    top: 5%;
-    left: 8%;
-    width: 110px;
-    height: 110px;
-    padding: 0;
-    border: 0;
-    background: none;
-    border-radius: 50%;
-    cursor: pointer;
-    z-index: 3;
-    transition: transform .25s ease;
-    -webkit-tap-highlight-color: transparent;
+  position: fixed;
+  top: 5%;
+  left: 8%;
+  width: 110px;
+  height: 110px;
+  padding: 0;
+  border: 0;
+  background: none;
+  border-radius: 50%;
+  cursor: pointer;
+  z-index: 30;
+  transition: opacity 0.3s ease, transform 0.35s cubic-bezier(0.34, 1.25, 0.64, 1);
+  -webkit-tap-highlight-color: transparent;
 }
 .celestial:hover { transform: scale(1.07); }
 .celestial:active { transform: scale(.95); }
 .celestial:focus-visible { outline: 4px dashed var(--primary); outline-offset: 10px; }
+
+/* Smoothly hide sun and game icons when scrolling down */
+body.scrolled .celestial,
+body.scrolled .play-toggle {
+  opacity: 0;
+  pointer-events: none;
+  transform: translateY(-25px) scale(0.75);
+}
 
 .orb {
     position: absolute;
@@ -685,16 +782,8 @@ html.night .error-msg { background: #4B2144; color: #FFD9E0; }
 html.night .thinking { background: rgba(27,35,82,.7); }
 
 /* ---------- Phones: small corner sun that scrolls away with the page ---------- */
-@media (max-width: 700px) {
-    .celestial { position: absolute; top: 8px; left: 8px; width: 52px; height: 52px; }
-    .orb { border-width: 3px; }
-    .sun-orb  { box-shadow: 0 0 0 6px rgba(255,231,76,.35), 0 0 30px rgba(255,210,63,.8); }
-    .moon-orb { box-shadow: 0 0 0 6px rgba(180,200,255,.25), 0 0 30px rgba(170,190,255,.7); }
-    .sky-tip { top: calc(100% + 12px); left: 0; transform: translateY(-4px); }
-    .celestial:hover .sky-tip,
-    .celestial:focus-visible .sky-tip,
-    .celestial.show-tip .sky-tip { transform: translateY(0); }
-}
+
+/* i delete a command here */
 
 @media (prefers-reduced-motion: reduce) {
     .orb, .star, .shooting { animation: none; }
@@ -752,25 +841,42 @@ html.night .thinking { background: rgba(27,35,82,.7); }
 
 /* ---------- The 🎮 button (hidden on big screens where emojis already float) ---------- */
 .play-toggle {
-    display: none;
-    position: fixed;
-    top: calc(5% + 23px);
-    right: 8%;
-    width: 64px;
-    height: 64px;
-    padding: 0;
-    place-items: center;
-    font-size: 1.8rem;
-    line-height: 1;
-    background: var(--accent);
-    border: 4px solid var(--text);
-    border-radius: 50%;
-    box-shadow: 0 6px 0 var(--text);
-    cursor: pointer;
-    z-index: 3;
-    transition: transform .1s ease, box-shadow .1s ease;
-    -webkit-tap-highlight-color: transparent;
+  display: none;
+  position: fixed;
+  top: calc(5% + 23px);
+  right: 8%;
+  width: 64px;
+  height: 64px;
+  padding: 0;
+  place-items: center;
+  font-size: 1.8rem;
+  line-height: 1;
+  background: var(--accent);
+  border: 4px solid var(--text);
+  border-radius: 50%;
+  box-shadow: 0 6px 0 var(--text);
+  cursor: pointer;
+  z-index: 30;
+  transition: top 0.35s cubic-bezier(0.34, 1.25, 0.64, 1),
+              right 0.35s cubic-bezier(0.34, 1.25, 0.64, 1),
+              width 0.35s cubic-bezier(0.34, 1.25, 0.64, 1),
+              height 0.35s cubic-bezier(0.34, 1.25, 0.64, 1),
+              font-size 0.35s ease,
+              transform .1s ease,
+              box-shadow .1s ease;
+  -webkit-tap-highlight-color: transparent;
 }
+
+/* Compact corner mode on scroll */
+body.scrolled .play-toggle {
+  top: 14px;
+  right: 16px;
+  width: 52px;
+  height: 52px;
+  font-size: 1.4rem;
+  box-shadow: 0 4px 0 var(--text);
+}
+
 .play-toggle:hover  { transform: translateY(-2px); box-shadow: 0 8px 0 var(--text); }
 .play-toggle:active { transform: translateY(5px);  box-shadow: 0 1px 0 var(--text); }
 .play-toggle:focus-visible { outline: 4px dashed var(--primary); outline-offset: 6px; }
@@ -808,18 +914,9 @@ html.night .thinking { background: rgba(27,35,82,.7); }
 @media (prefers-reduced-motion: reduce) {
     .play-toggle { display: grid; }
 }
-@media (max-width: 700px) {
-    .play-toggle {
-        position: absolute;        /* scrolls away with the page, like the sun */
-        top: 8px;
-        right: 8px;
-        width: 52px;
-        height: 52px;
-        font-size: 1.5rem;
-        border-width: 3px;
-        box-shadow: 0 4px 0 var(--text);
-    }
-}
+
+
+/* i delete a command here */
 
 /* ---------- The playground overlay ---------- */
 html.playing, html.playing body { overflow: hidden; }
@@ -932,4 +1029,519 @@ html.playing, html.playing body { overflow: hidden; }
 @media (prefers-reduced-motion: reduce) {
     .playground { animation: none; }
     .pg-toy .face { animation: none; }
+}
+
+
+/* ============ PHONES & TABLETS ============ */
+@media (max-width: 700px) {
+  .celestial { 
+    position: fixed; 
+    top: 14px; 
+    left: 14px; 
+    width: 48px; 
+    height: 48px; 
+  }
+  .orb { border-width: 3px; }
+  .sun-orb  { box-shadow: 0 0 0 6px rgba(255,231,76,.35), 0 0 25px rgba(255,210,63,.8); }
+  .moon-orb { box-shadow: 0 0 0 6px rgba(180,200,255,.25), 0 0 25px rgba(170,190,255,.7); }
+  
+  /* Fixed tooltip: anchors to the left of the button with zero cutoff */
+  .sky-tip { 
+    top: calc(100% + 8px); 
+    left: 0; 
+    right: auto;
+    transform: translateY(-4px); 
+  }
+  .celestial:hover .sky-tip,
+  .celestial:focus-visible .sky-tip,
+  .celestial.show-tip .sky-tip { 
+    transform: translateY(0); 
+  }
+
+  .play-toggle {
+    position: fixed;
+    top: 14px;
+    right: 14px;
+    width: 48px;
+    height: 48px;
+    font-size: 1.4rem;
+    border-width: 3px;
+    box-shadow: 0 4px 0 var(--text);
+  }
+  .play-tip {
+    top: calc(100% + 8px);
+    right: 0;
+    left: auto;
+    transform: translateY(-4px);
+  }
+  .play-toggle.show-tip .play-tip,
+  .play-toggle:focus-visible .play-tip {
+    transform: translateY(0);
+  }
+}
+
+
+/* =====================================================
+   CREATOR PILL & COMIC CARD (JeanPaul Nasr)
+   ===================================================== */
+.creator-wrap {
+  margin-top: 32px;
+  z-index: 2;
+  position: relative;
+  text-align: center;
+}
+
+.creator-pill {
+  font-family: 'Poppins', sans-serif;
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: var(--text);
+  background: var(--card-bg);
+  border: 3px solid var(--text);
+  border-radius: 20px;
+  padding: 8px 18px;
+  cursor: pointer;
+  box-shadow: 0 4px 0 var(--text);
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  transition: all 0.15s ease;
+  -webkit-tap-highlight-color: transparent;
+}
+.creator-pill:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 0 var(--text);
+  background: #FFF9E6;
+}
+.creator-pill:active {
+  transform: translateY(2px);
+  box-shadow: 0 1px 0 var(--text);
+}
+.creator-pill .heart {
+  display: inline-block;
+  animation: heartPulse 1.8s infinite;
+}
+@keyframes heartPulse {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.25); }
+}
+
+/* Modal Overlay */
+.creator-modal {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  background: rgba(14, 20, 55, 0.6);
+  -webkit-backdrop-filter: blur(5px);
+  backdrop-filter: blur(5px);
+  display: grid;
+  place-items: center;
+  padding: 20px;
+  animation: pgIn 0.25s ease-out;
+}
+
+.creator-card {
+  background: var(--card-bg);
+  color: var(--text);
+  border: 4px solid var(--text);
+  border-radius: 28px;
+  box-shadow: 0 12px 0 var(--text), 0 20px 30px rgba(0, 0, 0, 0.25);
+  max-width: 400px;
+  width: 100%;
+  padding: 28px 24px;
+  text-align: center;
+  position: relative;
+  animation: pop 0.35s ease-out;
+}
+
+.creator-close {
+  position: absolute;
+  top: 14px;
+  right: 14px;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  border: 3px solid var(--text);
+  background: var(--primary);
+  color: #fff;
+  font-weight: 900;
+  font-size: 1rem;
+  cursor: pointer;
+  box-shadow: 0 3px 0 var(--text);
+  transition: all 0.1s;
+}
+.creator-close:active {
+  transform: translateY(2px);
+  box-shadow: 0 0 0 var(--text);
+}
+
+.creator-avatar {
+  font-size: 3.5rem;
+  margin-bottom: 8px;
+  filter: drop-shadow(0 6px 0 rgba(0,0,0,0.1));
+}
+
+.creator-name {
+  font-family: 'Lilita One', sans-serif;
+  font-size: 2rem;
+  letter-spacing: 0.5px;
+  margin-bottom: 2px;
+}
+
+.creator-tagline {
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: var(--secondary-dark);
+  margin-bottom: 14px;
+}
+
+.creator-bio {
+  font-size: 0.95rem;
+  line-height: 1.5;
+  margin-bottom: 20px;
+  opacity: 0.9;
+}
+
+.creator-actions {
+  display: flex;
+  justify-content: center;
+  gap: 10px;
+  margin-bottom: 16px;
+}
+
+.creator-btn {
+  font-family: 'Poppins', sans-serif;
+  font-weight: 800;
+  font-size: 0.95rem;
+  text-decoration: none;
+  color: var(--text);
+  background: var(--accent);
+  border: 3px solid var(--text);
+  border-radius: 14px;
+  padding: 10px 18px;
+  box-shadow: 0 4px 0 var(--text);
+  transition: all 0.1s;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+.creator-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 0 var(--text);
+  background: #FFF066;
+}
+.creator-btn:active {
+  transform: translateY(3px);
+  box-shadow: 0 1px 0 var(--text);
+}
+
+.creator-stamp {
+  display: inline-block;
+  font-size: 0.75rem;
+  font-weight: 800;
+  color: var(--primary-dark);
+  border: 2px dashed var(--primary);
+  border-radius: 10px;
+  padding: 3px 10px;
+  transform: rotate(-2deg);
+}
+
+/* Night theme for the Creator elements */
+html.night .creator-pill {
+  background: #2D3574;
+  color: #EDEBFF;
+  border-color: var(--text);
+}
+html.night .creator-pill:hover {
+  background: #3A4496;
+}
+html.night .creator-card {
+  background: #232A5C;
+  color: #EDEBFF;
+}
+html.night .creator-tagline {
+  color: #7CC4FF;
+}
+html.night .creator-btn {
+  color: #0B0E26;
+}
+html.night .creator-stamp {
+  color: #FFA4AC;
+  border-color: #FFA4AC;
+}
+
+
+.creator-pill {
+  position: relative;
+}
+
+/* Subtle hint label that peeks over the pill */
+.creator-pill::after {
+  content: '👋 Tap me!';
+  position: absolute;
+  top: -12px;
+  right: -8px;
+  background: var(--accent);
+  color: #2D3142;
+  font-size: 0.65rem;
+  font-weight: 900;
+  border: 2px solid var(--text);
+  border-radius: 8px;
+  padding: 1px 6px;
+  box-shadow: 0 2px 0 var(--text);
+  transform: rotate(6deg);
+  animation: nudge 2.5s ease-in-out infinite;
+}
+
+html.night .creator-pill::after {
+  background: var(--accent);
+  color: #0B0E26;
+}
+
+
+/* ==========================================================
+   RESTORE ORIGINAL FONT & DESKTOP WIDTH + MOBILE RESPONSIVE
+   ========================================================== */
+
+/* 2. Lock desktop to its original centered, compact width (NO stretching) */
+.container, main {
+  max-width: 960px !important;
+  margin-left: auto !important;
+  margin-right: auto !important;
+  width: 92% !important;
+}
+
+/* 3. Dead-center the 🎮 joystick emoji inside the yellow circle */
+.play-toggle,
+.game-toggle,
+button[onclick*="play"],
+button[onclick*="game"] {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  text-align: center !important;
+  padding: 0 !important;
+  line-height: 1 !important;
+  font-size: 1.45rem !important;
+}
+
+/* 4. Only apply full-width stacking on actual phones (<= 680px) */
+@media (max-width: 680px) {
+  html, body {
+    max-width: 100vw !important;
+    overflow-x: hidden !important;
+  }
+
+  .container, main {
+    width: 100% !important;
+    max-width: 100% !important;
+    padding-left: 12px !important;
+    padding-right: 12px !important;
+  }
+
+  /* Remove divider artifact on mobile */
+  .controls-divider,
+  .controls hr,
+  .controls .divider {
+    display: none !important;
+  }
+
+  /* Wrap controls cleanly inside mobile screen */
+  .controls {
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: center !important;
+    width: 100% !important;
+    padding: 14px 10px !important;
+    gap: 12px !important;
+    box-sizing: border-box !important;
+  }
+
+  .vibe-box {
+    width: 100% !important;
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: center !important;
+    gap: 4px !important;
+  }
+
+  .vibe-box .seg-ctrl {
+    width: 100% !important;
+    max-width: 280px !important;
+    display: flex !important;
+  }
+
+  .controls > div:not(.vibe-box),
+  .gender-bar {
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: center !important;
+    width: 100% !important;
+    gap: 8px !important;
+  }
+
+  .gender-group {
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: center !important;
+    width: 100% !important;
+    max-width: 280px !important;
+    gap: 4px !important;
+  }
+
+  .seg-ctrl {
+    display: flex !important;
+    width: 100% !important;
+    max-width: 280px !important;
+  }
+
+  .seg-btn {
+    flex: 1 !important;
+    padding: 7px 8px !important;
+    font-size: 0.85rem !important;
+    justify-content: center !important;
+    text-align: center !important;
+  }
+
+  .swap-gender-btn,
+  .swap-btn {
+    transform: rotate(90deg) !important;
+    margin: 2px 0 !important;
+    width: 32px !important;
+    height: 32px !important;
+  }
+}
+
+
+/* ==========================================================
+   ORIGINAL CARTOON BUBBLE LOGO FONTS
+   ========================================================== */
+
+/* Arabic: "يلا مصري" - Rounded cartoon font */
+.logo-ar, 
+.arabic-title, 
+.title-ar, 
+[class*="logo"] h1,
+header h1 {
+  font-family: 'Baloo Bhaijaan 2', 'Cairo', cursive, sans-serif !important;
+  font-weight: 800 !important;
+}
+
+/* English: "YALLA MASRI!" - Rounded bubble letters */
+.logo-en, 
+.logo-en span,
+.english-title, 
+.title-en, 
+[class*="logo"] span {
+  font-family: 'Fredoka', 'Baloo 2', cursive, sans-serif !important;
+  font-weight: 800 !important;
+}
+
+
+/* ==========================================================
+   PORTRAIT / MOBILE TWEAKS (VERTICAL VIEW ONLY)
+   ========================================================== */
+
+@media (max-width: 680px), (orientation: portrait) {
+  /* 1. Eliminate the dark/gray rectangle separator completely */
+  .controls-divider,
+  .controls .divider,
+  .controls .separator,
+  .controls hr,
+  .controls > [class*="divider"],
+  .controls > [class*="sep"],
+  .controls > div:empty,
+  .controls > span:empty {
+    display: none !important;
+    height: 0 !important;
+    width: 0 !important;
+    min-height: 0 !important;
+    opacity: 0 !important;
+    background: transparent !important;
+    background-color: transparent !important;
+    border: none !important;
+    margin: 0 !important;
+    padding: 0 !important;
+  }
+
+  /* 2. Hide the "Tip: press ⌘ + Enter" helper on mobile/portrait */
+  .tip,
+  .shortcut-tip,
+  .input-tip,
+  .tip-box,
+  .keyboard-hint,
+  p:has(kbd) {
+    display: none !important;
+  }
+
+  /* 3. Remove shortcut badge/keys from the main Translate button */
+  #translate-btn kbd,
+  .translate-btn kbd,
+  .btn-primary kbd,
+  button[id*="translate"] kbd,
+  button[class*="translate"] kbd,
+  button span:has(kbd),
+  button .shortcut,
+  button .hotkey {
+    display: none !important;
+  }
+}
+
+
+/* ==========================================================
+   HIDE KEYBOARD SHORTCUTS IN PORTRAIT / MOBILE
+   ========================================================== */
+@media (max-width: 680px), (orientation: portrait) {
+  /* 1. Hide the entire "💡 Tip: press ⌘ + Enter" row */
+  :is(p, div, span, small, label):has(> kbd):not(button):not(.btn),
+  :is(p, div, span, small, label):has(> span > kbd):not(button):not(.btn),
+  .hint,
+  .hint-text,
+  .input-hint,
+  .shortcut-tip,
+  .tip {
+    display: none !important;
+  }
+
+  /* 2. Hide the ⌘ + ↵ badges inside the Translate button */
+  button kbd,
+  .btn kbd,
+  button:has(> kbd) kbd,
+  [id*="translate"] kbd,
+  .translate-btn kbd {
+    display: none !important;
+  }
+}
+
+
+/* ==========================================================
+   HIDE SHORTCUT BADGE ON THE BIG TRANSLATE BUTTON (PORTRAIT)
+   ========================================================== */
+@media (max-width: 680px), (orientation: portrait) {
+  /* 1. Hide the entire translucent shortcut rectangle badge */
+  button :has(kbd),
+  button span:has(kbd),
+  button div:has(kbd),
+  button kbd,
+  button [class*="shortcut"],
+  button [class*="hotkey"],
+  button [class*="kbd"],
+  button [class*="key"],
+  button [class*="badge"],
+  #translate-btn > *:last-child:not(:first-child),
+  .translate-btn > *:last-child:not(:first-child) {
+    display: none !important;
+  }
+
+  /* 2. Center the "Yalla Translate! 🚀" text cleanly inside the button */
+  #translate-btn,
+  .translate-btn,
+  button[id*="translate"],
+  button[class*="translate"] {
+    display: flex !important;
+    justify-content: center !important;
+    align-items: center !important;
+    text-align: center !important;
+    gap: 8px !important;
+  }
 }
