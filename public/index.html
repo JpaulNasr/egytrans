@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <meta name="theme-color" content="#7FD1F5">
+    <script>try{if(localStorage.getItem('ym-theme')==='night')document.documentElement.classList.add('night','boot')}catch(e){}</script>
+    <title>Yalla Masri! Egyptian Translator</title>
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 100 100%27><text y=%27.9em%27 font-size=%2790%27>🐪</text></svg>">
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@700;900&family=Poppins:wght@500;700;900&family=Lilita+One&family=Lalezar&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+    <!-- ============ Desert background ============ -->
+    <!-- Night sky + stars (invisible during the day) -->
+    <div class="sky-night"></div>
+    <div class="stars" id="stars"></div>
+
+    <!-- The sun / moon button -->
+    <button class="celestial" id="skyToggle" type="button" aria-pressed="false" aria-label="Switch to night mode" title="Psst… tap the sun 🌙">
+        <span class="orb sun-orb"></span>
+        <span class="orb moon-orb"><i class="crater c1"></i><i class="crater c2"></i><i class="crater c3"></i></span>
+        <span class="sky-tip" id="skyTip">🌙 tap me!</span>
+    </button>
+
+        <!-- Emoji playground button (only visible where the floating emojis aren't) -->
+    <button class="play-toggle" id="playToggle" type="button" aria-label="Open the emoji playground" title="Play with the emojis!">
+        <span>🎮</span>
+        <span class="play-tip">play with me!</span>
+    </button>
+
+    <div class="scene">
+        <!-- viewBox starts at y=120 (empty sky removed). "meet" = nothing is ever cropped. -->
+        <svg viewBox="0 120 1440 580" preserveAspectRatio="xMidYMax meet" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+                <linearGradient id="haze" x1="0" y1="0" x2="0" y2="1">
+                    <stop offset="0" stop-color="#FFE3AE" stop-opacity="0"/>
+                    <stop offset="1" stop-color="#FFE3AE" stop-opacity="0.95"/>
+                </linearGradient>
+                <linearGradient id="duneBack" x1="0" y1="0" x2="0" y2="1">
+                    <stop offset="0" stop-color="#F8D793"/>
+                    <stop offset="1" stop-color="#EEC070"/>
+                </linearGradient>
+                <linearGradient id="duneMid" x1="0" y1="0" x2="0" y2="1">
+                    <stop offset="0" stop-color="#F3C87B"/>
+                    <stop offset="1" stop-color="#E3AA55"/>
+                </linearGradient>
+                <linearGradient id="duneFront" x1="0" y1="0" x2="0" y2="1">
+                    <stop offset="0" stop-color="#E8B563"/>
+                    <stop offset="1" stop-color="#D49641"/>
+                </linearGradient>
+            </defs>
+
+            <!-- Pyramids (light face + shadow face) -->
+            <g>
+                <polygon points="770,440 1020,170 1058,440" fill="#F2C474"/>
+                <polygon points="1020,170 1270,440 1058,440" fill="#C98B3C"/>
+                <polygon points="1130,440 1280,290 1303,440" fill="#F2C474"/>
+                <polygon points="1280,290 1430,440 1303,440" fill="#C98B3C"/>
+                <polygon points="200,440 330,320 350,440" fill="#F2C474"/>
+                <polygon points="330,320 460,440 350,440" fill="#C98B3C"/>
+                <polygon points="450,440 520,375 530,440" fill="#F2C474"/>
+                <polygon points="520,375 590,440 530,440" fill="#C98B3C"/>
+            </g>
+
+            <!-- Heat haze -->
+            <rect x="-3000" y="290" width="7400" height="150" fill="url(#haze)"/>
+
+            <!-- Dunes (extended far left/right so wide screens are always filled) -->
+            <path d="M-3000 430 H0 C 180 390, 320 415, 520 405 S 900 365, 1100 400 S 1380 425, 1440 405 H4400 V700 H-3000 Z" fill="url(#duneBack)"/>
+            <path d="M-3000 520 H0 C 240 455, 480 475, 720 515 S 1200 525, 1440 465 H4400 V700 H-3000 Z" fill="url(#duneMid)"/>
+            <path d="M-3000 610 H0 C 300 550, 600 590, 900 610 S 1300 620, 1440 580 H4400 V700 H-3000 Z" fill="url(#duneFront)"/>
+
+            <g fill="none" stroke="#fff" stroke-opacity=".28" stroke-width="3" stroke-linecap="round">
+                <path d="M120 580 C 200 565, 280 570, 360 585"/>
+                <path d="M900 640 C 1000 625, 1100 632, 1200 648"/>
+                <path d="M500 655 C 580 645, 650 650, 720 662"/>
+            </g>
+        </svg>
+    </div>
+
+    <div class="floating-icon icon-1">🧆</div>
+    <div class="floating-icon icon-2">🐪</div>
+    <div class="floating-icon icon-3">🫖</div>
+    <div class="floating-icon icon-4">🚕</div>
+    <div class="floating-icon icon-5">🌵</div>
+    <div class="floating-icon icon-6">🏺</div>
+    <div class="floating-icon icon-7">🐈</div>
+
+    <!-- ============ Title ============ -->
+    <header>
+        <div class="title-wrap">
+            <span class="spark s1">✦</span>
+            <span class="spark s2">✦</span>
+            <span class="spark s3">✦</span>
+            <span class="spark s4">✦</span>
+
+            <div class="title-ar" aria-hidden="true">يلا مصري</div>
+            <h1 class="title-en" id="titleEn" aria-label="Yalla Masri!"></h1>
+            <p class="subtitle">🇪🇬 English → REAL Street Egyptian</p>
+        </div>
+    </header>
+
+    <!-- ============ Translator ============ -->
+    <main class="translator-box">
+
+        <div class="controls">
+            <div class="control-group">
+                <span class="control-label">🎭 Vibe</span>
+                <div class="seg" data-group="tone">
+                    <button class="seg-btn" data-value="polite">🎩 Polite</button>
+                    <button class="seg-btn active" data-value="street">😎 Street</button>
+                </div>
+            </div>
+
+            <div class="control-group">
+                <span class="control-label">🗣️ Who's talking? (You)</span>
+                <div class="seg" data-group="speaker">
+                    <button class="seg-btn active" data-value="m">👨 Man</button>
+                    <button class="seg-btn" data-value="f">👩 Woman</button>
+                </div>
+            </div>
+
+            <button class="swap-btn" id="swapBtn" title="Swap roles">⇄</button>
+
+            <div class="control-group">
+                <span class="control-label">👂 Talking to…</span>
+                <div class="seg" data-group="listener">
+                    <button class="seg-btn active" data-value="m">👨 Man</button>
+                    <button class="seg-btn" data-value="f">👩 Woman</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- English side -->
+        <div class="zone">
+            <label for="englishInput">🇺🇸 Type in English:</label>
+            <textarea id="englishInput" placeholder="Type something here... or click a yellow button below!"></textarea>
+            <div class="hint">💡 Tip: press <kbd id="kbdKey">⌘</kbd> + <kbd>Enter</kbd> to translate</div>
+            <div class="quick-tries">
+                <span class="quick-title">Try clicking these:</span>
+                <button class="pill" data-text="How are you?">How are you?</button>
+                <button class="pill" data-text="How much is this?">How much is this?</button>
+                <button class="pill" data-text="I am tired">I'm tired</button>
+                <button class="pill" data-text="Where are you going?">Where are you going?</button>
+                <button class="pill" data-text="I love you">I love you</button>
+                <button class="pill" data-text="Thank you">Thank you</button>
+                <button class="pill" data-text="I don't understand">I don't understand</button>
+            </div>
+        </div>
+
+        <!-- Egyptian side -->
+        <div class="zone">
+            <div class="zone-label">🇪🇬 Real Egyptian <span class="badge" id="contextBadge"></span></div>
+
+            <div class="output-card" id="outputCard">
+                <div class="thinking"><span class="camel">🐪</span> Cooking up some Masri…</div>
+
+                <div class="out-row">
+                    <div class="row-head">
+                        <span class="tag">ع Arabic letters</span>
+                        <button class="copy-mini" data-copy="arabicOutput">📋 Copy</button>
+                    </div>
+                    <div id="arabicOutput" class="arabic-text">اكتب حاجة عشان نترجمها يا باشا!</div>
+                </div>
+                <div class="out-row">
+                    <div class="row-head">
+                        <span class="tag">🗣️ Say it (English letters)</span>
+                        <button class="copy-mini" data-copy="phoneticOutput">📋 Copy</button>
+                    </div>
+                    <div id="phoneticOutput" class="latin-text">Ekteb haga ashan netargemha ya basha!</div>
+                </div>
+                <div class="out-row">
+                    <div class="row-head">
+                        <span class="tag">💬 Franco-Arabic (texting)</span>
+                        <button class="copy-mini" data-copy="francoOutput">📋 Copy</button>
+                    </div>
+                    <div id="francoOutput" class="latin-text franco-text">ekteb 7aga 3ashan netargemha ya basha!</div>
+                </div>
+            </div>
+
+            <div class="error-msg" id="errorMsg" hidden></div>
+
+            <div class="toolbar">
+                <button class="tool-btn listen" id="listenBtn">🔊 Listen</button>
+                <button class="tool-btn" id="slowBtn">🐢 Slow</button>
+                <button class="tool-btn" id="copyAllBtn">📋 Copy all</button>
+            </div>
+            <div class="voice-status" id="voiceStatus"></div>
+        </div>
+
+        <div class="btn-container">
+            <button class="btn-3d" id="translateBtn">
+                <span id="btnLabel">Yalla Translate!</span>
+                <span id="btnEmoji">🚀</span>
+                <span class="btn-kbd" id="btnKbd">⌘ + ↵</span>
+            </button>
+        </div>
+    </main>
+
+    <div class="sand-veil" id="sandVeil"></div>
+    <!-- Emoji playground -->
+    <div class="playground" id="playground" role="dialog" aria-modal="true" aria-label="Emoji playground" hidden>
+        <div class="pg-bar">
+            <span class="pg-score" id="pgScore">💥 Smashed: 0</span>
+            <button class="pg-btn" id="pgShake" type="button">🌀 Shake</button>
+            <button class="pg-btn pg-close" id="pgClose" type="button" aria-label="Close the playground">✕</button>
+        </div>
+        <div class="pg-arena" id="pgArena">
+            <div class="pg-hint" id="pgHint">Drag · Throw · Tap · Smash!<br>🏺 💥 🐪</div>
+        </div>
+    </div>
+    <canvas id="dust"></canvas>
+
+    <script type="module" src="js/main.js"></script>
+</body>
+</html>
