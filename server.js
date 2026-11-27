@@ -269,19 +269,14 @@ app.post('/api/speak', limiter(20), async (req, res) => {
   const voiceName = VOICES[gender(req.body.gender)];
   const slow = req.body.slow === true;
 
-  const ttsInstruction =
-`You are a native Egyptian Arabic speaker from Cairo.
-Your only job is to speak the user's text aloud in a natural, warm, relaxed Egyptian Arabic accent${slow ? ', speaking slowly and clearly for a learner' : ''}.
-CRITICAL RULES:
-- Vocalize ONLY the exact text provided by the user.
-- NEVER speak English under any circumstances.
-- NEVER say greetings, confirmations, or introductions (like "Sure", "Okay", or "Here is...").
-- Output pure audio for the provided Arabic text only.`;
+  const prompt =
+`[Instruction: Voice the following Arabic text aloud using a warm, natural Egyptian Arabic (Cairo) accent${slow ? ', spoken slowly and clearly for a learner' : ''}. Do not speak any English. Do not read this instruction.]
+
+${text}`;
 
   try {
     const data = await callGemini(TTS_MODELS, {
-      systemInstruction: { parts: [{ text: ttsInstruction }] },
-      contents: [{ role: 'user', parts: [{ text }] }],
+      contents: [{ role: 'user', parts: [{ text: prompt }] }],
       generationConfig: {
         responseModalities: ['AUDIO'],
         speechConfig: { voiceConfig: { prebuiltVoiceConfig: { voiceName } } }
