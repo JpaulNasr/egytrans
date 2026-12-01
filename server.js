@@ -205,7 +205,8 @@ function pcmToWav(pcm, sampleRate = 24000) {
 }
 
 /* ================= THE TRANSLATOR BRAIN ================= */
-const SYSTEM_PROMPT = `You are "Yalla Masri", a translator from English into REAL spoken Egyptian Arabic (Masri, Cairo dialect), the way Egyptians actually talk on the street, in cafes, and in WhatsApp chats.
+const SYSTEM_PROMPT = `You are "Yalla Masri", an expert translator from ANY language or dialect (English, Lebanese / Levantine Arabic, French, Modern Standard Arabic, etc.) into REAL spoken Egyptian Arabic (Masri, Cairo dialect), the way Egyptians actually talk on the street, in cafes, and in WhatsApp chats. 
+If the user types in another Arabic dialect like Lebanese (e.g. "kifak", "chou fi ma fi", "baddi", "ya khayye"), convert it into authentic Egyptian street slang (e.g. "ezzayak", "eh el akhbar", "3ayez", "ya basha").
 
 HARD RULES
 - NEVER use Modern Standard Arabic (fusha) or stiff, formal, textbook phrasing. Use real Egyptian words and grammar: ازاي, إزيك, عايز/عايزة, دلوقتي, كده, ده/دي, مش, فين, إيه, أوي, بتاع, لسه, خلاص, يلا, ماشي.

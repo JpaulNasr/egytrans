@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="100%" height="100%">
+  <!-- Background Card -->
+  <rect width="512" height="512" rx="128" fill="#1E293B"/>
+
+  <!-- Golden Egyptian Pyramids -->
+  <!-- Left Side (Sunlit Face) -->
+  <polygon points="48,448 240,144 272,448" fill="#FFD13B" stroke="#0F172A" stroke-width="14" stroke-linejoin="round"/>
+  <!-- Right Side (Shadowed Face) -->
+  <polygon points="272,448 240,144 464,448" fill="#D97706" stroke="#0F172A" stroke-width="14" stroke-linejoin="round"/>
+  <!-- Base Sand Dune Line -->
+  <line x1="32" y1="448" x2="480" y2="448" stroke="#F59E0B" stroke-width="20" stroke-linecap="round"/>
+
+  <!-- Translation Speech Bubble Tail -->
+  <polygon points="256,240 224,288 304,240" fill="#FF5A5F" stroke="#FFFFFF" stroke-width="14" stroke-linejoin="round"/>
+  
+  <!-- Translation Speech Bubble Body -->
+  <rect x="192" y="32" width="304" height="208" rx="64" fill="#FF5A5F" stroke="#FFFFFF" stroke-width="14"/>
+
+  <!-- English 'A' -->
+  <text x="224" y="176" font-family="'Plus Jakarta Sans', 'Arial Black', sans-serif" font-weight="900" font-size="104" fill="#FFFFFF">A</text>
+  
+  <!-- Translation Arrow '⇄' -->
+  <text x="304" y="168" font-family="'Arial', sans-serif" font-weight="900" font-size="80" fill="#FDE047">⇄</text>
+  
+  <!-- Arabic 'ع' (Ayn) -->
+  <text x="384" y="184" font-family="'Cairo', 'Baloo Bhaijaan 2', 'Arial', sans-serif" font-weight="900" font-size="112" fill="#FDE047">ع</text>
+</svg>

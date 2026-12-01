@@ -415,3 +415,73 @@ export function initPlayground() {
         }, 10000);
     }
 }
+
+// ==========================================================
+// MOBILE SHAKE DETECTION VIA GYROSCOPE (IN-GAME ONLY)
+// ==========================================================
+let lastShakeTime = 0;
+let lastX = null, lastY = null, lastZ = null;
+const SHAKE_THRESHOLD = 18; // Sensitivity threshold
+
+function handleDeviceMotion(event) {
+  // Only trigger if game is currently active / visible
+  const gameSection = document.getElementById('play-section') || document.querySelector('.play-card');
+  const isGameVisible = gameSection && !gameSection.classList.contains('hidden') && gameSection.style.display !== 'none';
+  if (!isGameVisible) return;
+
+  const current = event.accelerationIncludingGravity;
+  if (!current || current.x === null) return;
+
+  const currentTime = Date.now();
+  if ((currentTime - lastShakeTime) < 700) return; // Cooldown between shakes
+
+  if (lastX !== null) {
+    const deltaX = Math.abs(current.x - lastX);
+    const deltaY = Math.abs(current.y - lastY);
+    const deltaZ = Math.abs(current.z - lastZ);
+
+    if ((deltaX + deltaY + deltaZ) > SHAKE_THRESHOLD) {
+      lastShakeTime = currentTime;
+      
+      // Trigger the existing shake/clash button
+      const shakeBtn = document.getElementById('shake-btn') || 
+                       document.querySelector('[onclick*="shake"]') || 
+                       document.querySelector('.shake-btn');
+      if (shakeBtn) {
+        shakeBtn.click();
+      } else if (typeof triggerShakePhysics === 'function') {
+        triggerShakePhysics();
+      }
+    }
+  }
+
+  lastX = current.x;
+  lastY = current.y;
+  lastZ = current.z;
+}
+
+// Request permission on iOS 13+ devices when user opens the game
+function enableShakeOnMobile() {
+  if (typeof DeviceMotionEvent !== 'undefined' && typeof DeviceMotionEvent.requestPermission === 'function') {
+    DeviceMotionEvent.requestPermission()
+      .then(response => {
+        if (response === 'granted') {
+          window.addEventListener('devicemotion', handleDeviceMotion, false);
+        }
+      })
+      .catch(console.error);
+  } else {
+    // Non-iOS or older devices
+    window.addEventListener('devicemotion', handleDeviceMotion, false);
+  }
+}
+
+// Hook to game button click
+document.addEventListener('DOMContentLoaded', () => {
+  const gameToggleBtn = document.querySelector('.play-toggle') || 
+                        document.querySelector('[onclick*="play"]') ||
+                        document.getElementById('play-toggle');
+  if (gameToggleBtn) {
+    gameToggleBtn.addEventListener('click', enableShakeOnMobile, { once: true });
+  }
+});

@@ -213,3 +213,23 @@ if (creatorBtn && creatorModal && creatorClose) {
     if (e.key === 'Escape' && !creatorModal.hidden) closeCreator();
   });
 }
+
+
+// Check if user is visiting for the first time
+window.addEventListener('DOMContentLoaded', () => {
+  const hasVisited = localStorage.getItem('yalla_masri_visited');
+  const modal = document.getElementById('welcome-modal');
+  const dismissBtn = document.getElementById('welcome-dismiss-btn');
+
+  if (!hasVisited && modal && dismissBtn) {
+    // Show after small delay for smooth entrance
+    setTimeout(() => {
+      modal.classList.add('show');
+    }, 600);
+
+    dismissBtn.addEventListener('click', () => {
+      modal.classList.remove('show');
+      localStorage.setItem('yalla_masri_visited', 'true');
+    });
+  }
+});

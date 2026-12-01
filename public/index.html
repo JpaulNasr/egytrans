@@ -11,6 +11,20 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Baloo+Bhaijaan+2:wght@700;800&family=Fredoka:wght@600;700;800&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
+            <!-- Open Graph / WhatsApp / Telegram Preview -->
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://yalla-masri.vercel.app/">
+    <meta property="og:title" content="Yalla Masri! - Any Language to REAL Street Egyptian">
+    <meta property="og:description" content="Translate English, Lebanese, French & more into real street Egyptian Arabic with authentic Cairo audio & Franco!">
+    <meta property="og:image" content="https://yalla-masri.vercel.app/og-image.png">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+
+    <!-- Twitter Card -->
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Yalla Masri! - Any Language to REAL Street Egyptian">
+    <meta name="twitter:description" content="Translate from any language (even Lebanese!) into authentic street Egyptian Arabic.">
+    <meta name="twitter:image" content="https://yalla-masri.vercel.app/og-image.png">
 </head>
 <body>
 
@@ -100,7 +114,7 @@
 
             <div class="title-ar" aria-hidden="true">يلا مصري</div>
             <h1 class="title-en" id="titleEn" aria-label="Yalla Masri!"></h1>
-            <p class="subtitle">🇪🇬 English → REAL Street Egyptian</p>
+            <p class="subtitle"> 🌍 Translate any Language Possible 🌍 → 🇪🇬 REAL Egyptian 🇪🇬</p>
         </div>
     </header>
 
@@ -143,15 +157,15 @@
 
         <!-- English side -->
         <div class="zone">
-            <label for="englishInput">🇺🇸 Type in English:</label>
-            <textarea id="englishInput" placeholder="Type something here... or click a yellow button below!"></textarea>
+            <label for="englishInput">🌎Type in any Language(And even! ... Lebanese):</label>
+            <textarea id="englishInput" placeholder="Type anything in English, French, Lebanese (Kifak, Chou fi ma fi), anything etc..."></textarea>
             <div class="hint">💡 Tip: press <kbd id="kbdKey">⌘</kbd> + <kbd>Enter</kbd> to translate</div>
             <div class="quick-tries">
                 <span class="quick-title">Try clicking these:</span>
                 <button class="pill" data-text="How are you?">How are you?</button>
                 <button class="pill" data-text="How much is this?">How much is this?</button>
-                <button class="pill" data-text="I am tired">I'm tired</button>
-                <button class="pill" data-text="Where are you going?">Where are you going?</button>
+                <button class="pill" data-text="Ana ta3bein ktir">Ana ta3bein ktir</button>
+                <button class="pill" data-text="Tu va ou mon ami ?">Tu va ou mon ami ?</button>
                 <button class="pill" data-text="I love you">I love you</button>
                 <button class="pill" data-text="Thank you">Thank you</button>
                 <button class="pill" data-text="I don't understand">I don't understand</button>
@@ -252,5 +266,32 @@
     <canvas id="dust"></canvas>
 
     <script type="module" src="js/main.js"></script>
+
+<!-- FIRST-TIME VISITOR WELCOME MODAL -->
+<div id="welcome-modal" class="welcome-modal-backdrop">
+  <div class="welcome-modal-card">
+    <div class="welcome-icon">🇪🇬✨</div>
+    <h2>Ahlan wa Sahlan! 👋</h2>
+    <p class="welcome-tagline">What is "Yalla Masri" ? ... <br>Well you can translate anything you want into real egyptian slang without sounding like a robot :]</p>
+    
+    <div class="welcome-body">
+      <div class="welcome-point">
+        <span class="wp-icon">🌍</span>
+        <div><strong>Translates ANY Language</strong>: English, French, Spanish, or even other Arabic dialects like <strong>Lebanese</strong>!</div>
+      </div>
+      <div class="welcome-point">
+        <span class="wp-icon">🔥</span>
+        <div><strong>Real Street Masri</strong>: Get authentic slang, Franco-Arabic for texting, and Cairo voice audio.</div>
+      </div>
+      <div class="welcome-point">
+        <span class="wp-icon">🎭</span>
+        <div><strong>Dialect Controls</strong>: Switch between <strong>Street 🕶️</strong> & <strong>Polite 🎩</strong>, and choose who is speaking to whom.</div>
+      </div>
+    </div>
+
+    <button id="welcome-dismiss-btn" class="welcome-start-btn">🚀 Yalla, Let's Start! 🚀</button>
+  </div>
+</div>
+
 </body>
 </html>
