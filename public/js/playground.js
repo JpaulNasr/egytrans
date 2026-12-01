@@ -417,71 +417,71 @@ export function initPlayground() {
 }
 
 // ==========================================================
-// MOBILE SHAKE DETECTION VIA GYROSCOPE (IN-GAME ONLY)
+// BULLETPROOF IPHONE & ANDROID SHAKE DETECTOR
 // ==========================================================
 let lastShakeTime = 0;
-let lastX = null, lastY = null, lastZ = null;
-const SHAKE_THRESHOLD = 18; // Sensitivity threshold
 
-function handleDeviceMotion(event) {
-  // Only trigger if game is currently active / visible
-  const gameSection = document.getElementById('play-section') || document.querySelector('.play-card');
-  const isGameVisible = gameSection && !gameSection.classList.contains('hidden') && gameSection.style.display !== 'none';
-  if (!isGameVisible) return;
+// Smart helper: finds the playground's shake button no matter what it's named
+function triggerGameShake() {
+  // 1. Try common IDs and classes
+  const btn = document.getElementById('shakeBtn') ||
+              document.getElementById('shake-btn') ||
+              document.getElementById('playShake') ||
+              document.querySelector('.shake-btn') ||
+              document.querySelector('[data-action="shake"]') ||
+              // 2. Search all buttons for "shake", "clash", or the Arabic equivalent
+              Array.from(document.querySelectorAll('button')).find(b => 
+                /shake|clash|خض|رج/i.test(b.textContent || b.title || b.id || b.className)
+              );
 
-  const current = event.accelerationIncludingGravity;
-  if (!current || current.x === null) return;
-
-  const currentTime = Date.now();
-  if ((currentTime - lastShakeTime) < 700) return; // Cooldown between shakes
-
-  if (lastX !== null) {
-    const deltaX = Math.abs(current.x - lastX);
-    const deltaY = Math.abs(current.y - lastY);
-    const deltaZ = Math.abs(current.z - lastZ);
-
-    if ((deltaX + deltaY + deltaZ) > SHAKE_THRESHOLD) {
-      lastShakeTime = currentTime;
-      
-      // Trigger the existing shake/clash button
-      const shakeBtn = document.getElementById('shake-btn') || 
-                       document.querySelector('[onclick*="shake"]') || 
-                       document.querySelector('.shake-btn');
-      if (shakeBtn) {
-        shakeBtn.click();
-      } else if (typeof triggerShakePhysics === 'function') {
-        triggerShakePhysics();
-      }
-    }
+  if (btn) {
+    btn.click(); // Triggers the existing clash physics!
+    // Optional haptic vibration if supported
+    if (navigator.vibrate) navigator.vibrate(80);
+  } else if (typeof window.shakePlayground === 'function') {
+    window.shakePlayground();
   }
-
-  lastX = current.x;
-  lastY = current.y;
-  lastZ = current.z;
 }
 
-// Request permission on iOS 13+ devices when user opens the game
-function enableShakeOnMobile() {
+function onDeviceMotion(event) {
+  const now = Date.now();
+  if (now - lastShakeTime < 750) return; // Cooldown to prevent spamming
+
+  // iOS Safari acceleration detection
+  const acc = event.acceleration || event.accelerationIncludingGravity;
+  if (!acc || acc.x === null) return;
+
+  const x = Math.abs(acc.x);
+  const y = Math.abs(acc.y);
+  const z = Math.abs(acc.z);
+
+  // iPhone shake threshold: sudden spike in motion
+  if ((x > 14 && y > 14) || (x > 18) || (y > 18) || (z > 22)) {
+    lastShakeTime = now;
+    triggerGameShake();
+  }
+}
+
+// Request permission on iPhone and start listening
+export function initPhoneShake() {
   if (typeof DeviceMotionEvent !== 'undefined' && typeof DeviceMotionEvent.requestPermission === 'function') {
     DeviceMotionEvent.requestPermission()
-      .then(response => {
-        if (response === 'granted') {
-          window.addEventListener('devicemotion', handleDeviceMotion, false);
+      .then(permissionState => {
+        if (permissionState === 'granted') {
+          window.addEventListener('devicemotion', onDeviceMotion, false);
         }
       })
       .catch(console.error);
   } else {
-    // Non-iOS or older devices
-    window.addEventListener('devicemotion', handleDeviceMotion, false);
+    // Android / other browsers
+    window.addEventListener('devicemotion', onDeviceMotion, false);
   }
 }
 
-// Hook to game button click
-document.addEventListener('DOMContentLoaded', () => {
-  const gameToggleBtn = document.querySelector('.play-toggle') || 
-                        document.querySelector('[onclick*="play"]') ||
-                        document.getElementById('play-toggle');
-  if (gameToggleBtn) {
-    gameToggleBtn.addEventListener('click', enableShakeOnMobile, { once: true });
+// Automatically activate shake listener as soon as the game opens
+document.addEventListener('click', (e) => {
+  const target = e.target.closest('button, a, div');
+  if (target && /play|game|🎮/i.test(target.textContent || target.id || target.className)) {
+    initPhoneShake();
   }
 });
