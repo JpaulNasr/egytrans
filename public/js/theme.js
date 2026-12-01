@@ -2,24 +2,20 @@ import { SOUND_FILES } from './config.js';
 
 const $ = id => document.getElementById(id);
 const root = document.documentElement;
-const KEY_THEME = 'ym-theme';
 const KEY_USED = 'ym-sky-used';
 const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
 const store = {
   get: k => { try { return localStorage.getItem(k); } catch { return null; } },
-  set: (k, v) => { try { localStorage.setItem(k, v); } catch { /* private mode */ } }
+  set: (k, v) => { try { localStorage.setItem(k, v); } catch { /* private mode */ } },
+  del: k => { try { localStorage.removeItem(k); } catch { /* private mode */ } }
 };
 
+// Check if the screen is currently displaying night
 const isNight = () => root.classList.contains('night');
 
-// Check user timezone if they haven't manually chosen a theme yet
-function getInitialNightState() {
-  const saved = store.get(KEY_THEME);
-  if (saved === 'night') return true;
-  if (saved === 'day') return false;
-
-  // No saved choice: check local clock (Night = 7:00 PM to 6:00 AM)
+// Clock check: 7:00 PM (19:00) to 6:00 AM = Night. Otherwise = Day.
+function isClockNight() {
   const currentHour = new Date().getHours();
   return currentHour >= 19 || currentHour < 6;
 }
@@ -28,6 +24,7 @@ function getInitialNightState() {
 function buildStars() {
   const box = $('stars');
   if (!box) return;
+  box.innerHTML = ''; // clear any duplicates
   for (let i = 0; i < 90; i++) {
     const s = document.createElement('i');
     s.className = 'star';
@@ -58,7 +55,7 @@ function scheduleShooting() {
   shootTimer = setTimeout(() => { shootingStar(); scheduleShooting(); }, 5000 + Math.random() * 8000);
 }
 
-/* =============== SOUNDS (generated in the browser) =============== */
+/* =============== SOUNDS (Synthesizer + Audio) =============== */
 let ac = null, master = null, bus = null, noiseBuf = null, fileAudio = null;
 
 function audio() {
@@ -97,7 +94,6 @@ function stopFile() {
   if (fileAudio) { fileAudio.pause(); fileAudio = null; }
 }
 
-/* ----- Owl: soft sine hoots + echo ----- */
 function hoot(dest, t, dur, f0, f1, vol) {
   const g = ac.createGain();
   g.gain.setValueAtTime(0, t);
@@ -132,7 +128,6 @@ function hoot(dest, t, dur, f0, f1, vol) {
 function playOwl() {
   const out = newBus();
   const t = ac.currentTime + 0.05;
-
   const lp = ac.createBiquadFilter();
   lp.type = 'lowpass';
   lp.frequency.value = 1100;
@@ -151,7 +146,6 @@ function playOwl() {
   hoot(lp, t + 3.3,  0.40, 540, 500, 0.22);
 }
 
-/* ----- Day: darbuka + oud ----- */
 function dum(dest, t, vol = 0.8) {
   const o = ac.createOscillator();
   o.type = 'sine';
@@ -254,8 +248,12 @@ function setNight(night, { animate = true, sound = true } = {}) {
     clearTimeout(animTimer);
     animTimer = setTimeout(() => root.classList.remove('theme-anim'), 1300);
   }
+  
+  // Toggle the visual class
   root.classList.toggle('night', night);
-  store.set(KEY_THEME, night ? 'night' : 'day');
+  
+  // NOTICE: We deliberately DO NOT save to localStorage here!
+  // It will strictly reset to the clock on every page reload.
 
   btn.setAttribute('aria-pressed', String(night));
   btn.setAttribute('aria-label', night ? 'Switch to day mode' : 'Switch to night mode');
@@ -279,11 +277,17 @@ export function initTheme() {
   if (!btn) return;
   buildStars();
 
-  // Apply automatic timezone theme (or saved theme)
-  const initialNight = getInitialNightState();
-  setNight(initialNight, { animate: false, sound: false });
+  // 1. Wipe out any old saved themes from phone storage
+  store.del('ym-theme');
+  store.del('yalla_theme');
+
+  // 2. ALWAYS set theme based on the clock right now!
+  const shouldBeNight = isClockNight();
+  setNight(shouldBeNight, { animate: false, sound: false });
+  
   requestAnimationFrame(() => requestAnimationFrame(() => root.classList.remove('boot')));
 
+  // 3. Let user toggle temporarily during their session
   btn.addEventListener('click', () => {
     store.set(KEY_USED, '1');
     btn.classList.remove('show-tip');
@@ -301,8 +305,5 @@ export function initTheme() {
       if (!reduceMotion) btn.classList.add('nudge');
       setTimeout(() => btn.classList.remove('show-tip'), 4500);
     }, 4000);
-    setTimeout(() => {
-      if (!store.get(KEY_USED) && !reduceMotion) btn.classList.add('nudge');
-    }, 35000);
   }
 }
