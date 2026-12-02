@@ -233,3 +233,15 @@ window.addEventListener('DOMContentLoaded', () => {
     });
   }
 });
+
+// Open creator modal when clicking signature under the title
+document.addEventListener('DOMContentLoaded', () => {
+  const headerBtn = document.getElementById('headerCreatorBtn');
+  const modal = document.querySelector('.creator-modal-backdrop') || document.getElementById('creatorModal');
+  if (headerBtn && modal) {
+    headerBtn.addEventListener('click', () => {
+      modal.classList.add('open');
+      modal.classList.add('show');
+    });
+  }
+});
